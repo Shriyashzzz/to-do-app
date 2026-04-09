@@ -1,0 +1,20 @@
+
+
+export function createTodoObject(title, description, duedate, priority){
+
+    if (!new.target) {
+        showError("Called without new ");
+    }
+    else{
+        return{
+            title, 
+            description, 
+            duedate, 
+            priority
+        }
+    }
+}
+
+function showError(errorMessage){
+    console.log(`Error:${errorMessage}`)
+}
