@@ -9,3 +9,12 @@ const myTodos = [
 export function getTodoArray(){
     return myTodos;
 }
+export function deleteTodoArray(givenId){
+    for(let i= 0; i <myTodos.length; i++){
+        if (myTodos[i].id == givenId){
+            myTodos.splice(i,1)
+            console.log(myTodos)
+        }
+        
+    }
+}

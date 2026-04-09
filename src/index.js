@@ -1,4 +1,4 @@
 
-import { populateDomMain } from "./populatemain.js"
+import { populateTodoListMain } from "./populatemain.js"
 
-populateDomMain()
+populateTodoListMain()
