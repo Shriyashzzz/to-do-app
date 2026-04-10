@@ -3,14 +3,15 @@ import { addTodoArray } from "../toDoDatabase.js";
 import { domInjectsArray } from "./populatemain.js";
 import { changeHeaderLabel } from "./changeLabel.js";
 import { closeAddProjectDialog } from "./addUserProject.js";
-const modal = document.getElementById("addTaskModal");
+export const addTaskModal = document.getElementById("addTaskModal");
+addTaskModal.classList.add("addTaskToggler")
 const closeModal = document.getElementById("closeModal");
 
 export function addTaskClickHandler(){
     const addTaskLi = document.querySelector(".addTask")
     addTaskLi.addEventListener("click", () => {
         closeAddProjectDialog()
-        modal.show();
+        addTaskModal.show();
     });
 
 
@@ -30,7 +31,7 @@ export function addTaskClickHandler(){
 
             let priority = document.getElementById("priorityType")
             addTodoArray(givenTask.value,taskDue.value,priority.value,projectType.value)
-            modal.close()
+            addTaskModal.close()
             domInjectsArray(projectType.value)
             changeHeaderLabel(projectType.value);
     } )
@@ -40,7 +41,7 @@ export function addTaskClickHandler(){
 
 
 export function closeAddTaskDialog(){
-    modal.close();
+    addTaskModal.close();
 }
 
 

@@ -1,9 +1,10 @@
-import { deleteTodoArray, changeTaskState } from "../toDoDatabase.js";
+import { deleteTodoArray, changeTaskState, getTaskInfo } from "../toDoDatabase.js";
 import checkSvg from "../icons/check.svg"
 import deletesvg from '../icons/delete-circle.svg'
 import infoIcon from "../icons/infoicon.svg"
-
 import { myProjects } from "../defaultdata.js";
+import { showTaskDialog } from "./populateInfoDialog.js";
+
 export let todoCardContainer = document.querySelector(".todoCardContainer"); 
 
 //deals with each card ui look
@@ -23,27 +24,27 @@ export function makeTodoCard(todoItem){
     //check Icon
     let checkIcon = document.createElement("img")
     checkIcon.src = checkSvg;
-    deleteButton.append(deleteIcon)
 
 
     //info icon
-    let infoIcon = document.createElement("img")
-    infoIcon.src = infoIcon;
-    deleteButton.append(infoIcon) 
+    let infoBtn = document.createElement("img")
+    infoBtn.src = infoIcon;
 
     // adding class names for styling
     deleteIcon.classList.add("icons", "imgsvg")
     checkIcon.classList.add("icons", "imgsvg", "changeTaskState")
+    infoBtn.classList.add("icons", "imgsvg", "infoIcon")
     todoCard.classList.add("todoCard")
     itemHead.classList.add("itemHead")
+
     todoCard.dataset.id = todoItem.id;
     //apending
     
-    finishTaskLogic(checkIcon);
-
     itemHead.textContent = todoItem.title;
-    todoCard.append(checkIcon,itemHead,deleteButton)
-    populateCardMain(todoCard)
+    todoCard.append(infoBtn,itemHead,deleteButton,checkIcon)
+    finishTaskLogic(checkIcon);
+    infoButtonCLicked(infoBtn);
+    populateCardMain(todoCard);
 }
 
 
@@ -85,3 +86,16 @@ function finishTaskLogic(finsihTaskButton){
 
     });
 }
+
+
+function infoButtonCLicked(infoBtn){
+    infoBtn.addEventListener('click', function(e){
+        let cardId = e.target.parentElement.dataset.id;
+        let taskInfo = getTaskInfo(cardId)
+        showTaskDialog(taskInfo);
+
+    })
+}
+
+
+

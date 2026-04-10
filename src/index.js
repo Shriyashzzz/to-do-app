@@ -8,4 +8,4 @@ import { popoulateBottomAside } from "./dom/popoulateProjectName.js";
 domInjectsArray();
 popoulateAside();
 addTaskClickHandler();
-popoulateBottomAside()
+popoulateBottomAside();

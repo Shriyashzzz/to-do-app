@@ -57,3 +57,18 @@ export function changeTaskState(givenId){
 
     }
 }
+
+export function getTaskInfo(givenId){
+    for(let project of myProjects){
+        for(let i = 0 ; i < project.myTodos.length; i++){
+            if(project.myTodos[i].id === givenId){
+                console.log(`sending ${project.myTodos[i].title}`)
+                return project.myTodos[i];
+            }
+
+        }
+
+    }
+
+}
+
