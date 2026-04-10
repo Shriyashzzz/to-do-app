@@ -1,5 +1,8 @@
 import { deleteTodoArray } from "./toDoDatabase.js";
-let todoListWrapper = document.querySelector(".todoListWrapper") // wrapper for all todo to items
+let todoListWrapper = document.querySelector(".todoListWrapper"); // wrapper for all todo to items
+import deletesvg from './icons/delete-circle.svg'
+
+
 
 //deals with each card ui look
 export function makeTodoCard(todoItem){
@@ -9,7 +12,13 @@ export function makeTodoCard(todoItem){
     let itemHead = document.createElement("p");
     let deleteButton = document.createElement("button");
     deleteLogic(deleteButton) // deals with the logic of delete button
+  
+    let deleteIcon = document.createElement("img")
+    deleteIcon.src = deletesvg;
+    deleteButton.append(deleteIcon)
+
     // adding class names for styling
+    deleteIcon.classList.add("icons", "imgsvg")
     todoCard.classList.add("todoCard")
     itemHead.classList.add("itemHead")
     todoCard.dataset.id = todoItem.id;
@@ -21,16 +30,20 @@ export function makeTodoCard(todoItem){
 
 
 
+
+
+
+
 function populateCardMain(todoCard){
     todoListWrapper.append(todoCard)
 }
 
 
 function deleteLogic(deleteButton){
-    deleteButton.textContent = "Delete"
+
     deleteButton.addEventListener('click', function(e) {
         const cardId = e.target.parentElement.dataset.id
-        e.target.parentElement.remove()
+        e.target.parentElement.parentElement.remove()
         deleteTodoArray(cardId);
     });
 }

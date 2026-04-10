@@ -17,7 +17,7 @@ export function addTaskClickHandler(){
         
 
     let submitBtn = document.querySelector(".submitTaskFromBtn")
-    submitBtn.addEventListener('click',(e) =>{ e.preventDefault(), addToArray() })
+    submitBtn.addEventListener('click',(e) =>{ e.preventDefault(); addToArray() })
 
 }
 

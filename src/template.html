@@ -26,12 +26,18 @@
         </div>
         <dialog id="addTaskModal">
             <form id="taskForm">
-                <input type="text" id="userTask" placeholder="What needs doing?">
-                <button type="submit" class = "submitTaskFromBtn">Add Task</button>
-                <button type="button" id="closeModal">Cancel</button>
+                    <label for="userTask">Task:</label>
+                    <input type="text" id="userTask" placeholder="What needs doing?">
+                    <label for="taskDescription">Description:</label>
+                    <textarea type = "text" name="taskDescription" id="taskDescription" placeholder="Something more about the task?"></textarea>
+                    <label for="start-date">Due Date:</label>
+                    <input type="date" id="start-date" name="due-date">
+                <div>
+                     <button type="submit" class = "submitTaskFromBtn">Add Task</button>
+                    <button type="button" id="closeModal">Cancel</button>
 
-
-
+                </div>
+               
             </form>
         </dialog>
 

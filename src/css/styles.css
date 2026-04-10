@@ -44,11 +44,14 @@ ul{
 
 .aside{
     grid-column: 1;
-    padding-top:1rem;
     padding-left: 0.5rem;
     background-color: #d0f4de57;
     font-family: fantasy;
     border-radius: 0.8rem;
+    
+    nav{
+        margin-top:1rem;
+    }
     
 }
 
@@ -59,6 +62,7 @@ ul{
     border-radius: 0.8rem;
     background-color: #a9def9;
     width:100%;
+    position: relative;
     overflow-x:hidden;
 
     .todoHeader{
@@ -102,4 +106,112 @@ ul{
 
 .navItem:active{
      box-shadow: 0 2px #666
+}
+
+
+
+
+#addTaskModal{
+    position:fixed;
+    top: 20%;
+    left: 40%;
+    height: 22rem;
+    width: 18rem;
+    font-size: 1.5rem;;
+    font-family:'Times New Roman', Times, serif;
+    background-color:#f3e8ff ;
+    border:none;
+    border-radius: 1rem;;
+
+
+    #taskForm{
+        color:#8e0b9c;
+        display:flex;
+       
+        flex-direction: column;
+        min-height: (20rem, 22rem);
+        display: flex;        
+        justify-content: center;
+        align-items: center;
+        padding:1rem;
+        box-sizing: border-box;
+        margin-bottom: 1.5rem;
+        text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+        label{
+            display: block;
+        }
+      
+        #userTask{
+            width:100%;
+            height: 25px;
+        }
+
+        #taskDescription{
+            height: 40px;;
+        }
+       
+       
+
+        label{
+            align-self: start;
+            margin-top:1rem;
+            
+        }
+
+        input, textarea{
+            border-radius: 0.8rem;
+            border: none;
+            width: 100%;
+            text-indent: 0.5rem;
+            text-justify: kashida;
+        
+        }
+
+        button{
+            margin-top:1rem;
+        }
+
+        textarea{
+            resize: none;
+            
+        }
+        #closeModal{
+            flex: 1;
+            padding: 6px;
+            border-radius: 10px;
+            border: 1.5px solid #d8b4fe;
+            background: white;
+            color: #7c3aed;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .submitTaskFromBtn {
+            flex: 1;
+            padding: 6px;
+            border-radius: 10px;
+            border: none;
+            background: #7c3aed;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .submitTaskFromBtn:hover { background: #6d28d9; }
+        #closeModal:hover { background: #f5f3ff; }
+
+    }
+}
+
+
+
+.imgsvg{
+    border:none;
+    background-color: transparent;
+}
+.todoCard button {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 0;
 }
