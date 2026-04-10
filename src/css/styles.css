@@ -124,7 +124,7 @@ ul{
 
 
 
-#addTaskModal{
+#addTaskModal, #addProjectModal{
     position:fixed;
     top: 30%;
     left: 60%;
@@ -138,11 +138,11 @@ ul{
     border-radius: 1rem;;
 
 
-    #taskForm{
+    #taskForm, #projectForm{
         color:#8e0b9c;
         display:flex;
         flex-direction: column;
-        min-height: clamp(20rem, 50vh, 22rem);       
+              
         justify-content: center;
         align-items: center;
         padding:1rem;
@@ -197,7 +197,7 @@ ul{
             font-weight: 500;
             cursor: pointer;
         }
-        .submitTaskFromBtn {
+        .submitTaskFromBtn, .submitProjectBtn {
             flex: 1;
             padding: 6px;
             border-radius: 10px;
@@ -369,4 +369,12 @@ ul{
 
 .checkSvg{
  
-filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(352deg) brightness(105%) contrast(102%);}
+filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(352deg) brightness(105%) contrast(102%);
+}
+
+
+
+#addProjectModal{
+    height: 10rem;
+    
+}

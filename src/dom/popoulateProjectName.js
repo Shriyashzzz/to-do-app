@@ -5,16 +5,15 @@ import funIcon from "../icons/fun.svg"
 import schooIcon from "../icons/school.svg"
 
 const asideBottomNav = document.querySelector(".asideBottomNav")
+let ul = document.createElement("ul");
 
 export function popoulateBottomAside(){
-    let ul = document.createElement("ul");
-    ul.classList.add("navWrapper")
-    ul.append(createNavButton(allIcon, "Inbox"))
-    ul.append(createNavButton(schooIcon, "School"))
-    ul.append(createNavButton(workIcon, "Work"))
-    ul.append(createNavButton(funIcon, "Fun"))
-    ul.append(createNavButton(leisureIcon, "Leisure"))
-    asideBottomNav.append(ul)
+    populatePorjectName(allIcon, "Inbox")
+    populatePorjectName(schooIcon, "School")
+    populatePorjectName(workIcon, "Work")
+    populatePorjectName(funIcon, "Fun")
+    populatePorjectName(leisureIcon, "Leisure")
+   
 }
 
 function createNavButton(givenIcon, labelText, givenClassName) {
@@ -35,5 +34,10 @@ function createNavButton(givenIcon, labelText, givenClassName) {
 
 
 
-
+export function populatePorjectName(icon, projectName, givenul=ul){
+   
+    ul.classList.add("navWrapper")
+    ul.append(createNavButton(icon, projectName))
+    asideBottomNav.append(ul)
+}
 

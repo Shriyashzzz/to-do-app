@@ -1,13 +1,15 @@
 
 import addIcon from '../icons/plus-circle.svg'
-
+import { initiateAddProjectLogic } from "./addUserProject.js";
+import addprojecticon from "../icons/addproject.svg"
 const asideTopNav = document.querySelector(".asideNav")
 
 export function popoulateAside(){
     let ul = document.createElement("ul");
     ul.append(createNavButton(addIcon,"Add Task", "addTask"));
-    ul.append()
+    ul.append(createNavButton(addprojecticon, "Add Project", "projectAdd"))
     asideTopNav.append(ul);
+    initiateAddProjectLogic()
 }
 
 function createNavButton(givenIcon, labelText, givenClassName) {

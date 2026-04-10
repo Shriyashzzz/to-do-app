@@ -2,18 +2,23 @@
 import { addTodoArray } from "../toDoDatabase.js";
 import { domInjectsArray } from "./populatemain.js";
 import { changeHeaderLabel } from "./changeLabel.js";
+import { closeAddProjectDialog } from "./addUserProject.js";
+const modal = document.getElementById("addTaskModal");
+const closeModal = document.getElementById("closeModal");
 
 export function addTaskClickHandler(){
     const addTaskLi = document.querySelector(".addTask")
-    const modal = document.getElementById("addTaskModal");
-    const closeModal = document.getElementById("closeModal");
     addTaskLi.addEventListener("click", () => {
+        closeAddProjectDialog()
         modal.show();
     });
 
+
     closeModal.addEventListener("click", () => {
-        modal.close();
+        closeAddTaskDialog()
     });
+}
+    
         
 
     let submitBtn = document.querySelector(".submitTaskFromBtn")
@@ -31,8 +36,12 @@ export function addTaskClickHandler(){
     } )
 
     
-}
 
+
+
+export function closeAddTaskDialog(){
+    modal.close();
+}
 
 
 
@@ -52,7 +61,7 @@ bottomNav.addEventListener('click', function(e){
 
 
 
-//add project button
+
 
 
 
