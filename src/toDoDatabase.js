@@ -23,7 +23,6 @@ export function addTodoArray(giventitle, givenduedate, givenpriority, givenProje
 export function getTodoArray(givenprojectName){
     for(let project of myProjects){
         if (project.projectName == givenprojectName){
-            console.log(`getarray`,project.myTodos)
             return project.myTodos;
         }
     }
@@ -31,13 +30,11 @@ export function getTodoArray(givenprojectName){
 
 
 export function deleteTodoArray(givenId){
-
     for(let project of myProjects){
         for(let i = 0 ; i < project.myTodos.length; i++){
             if(project.myTodos[i].id === givenId){
                 console.log(`deleting ${project.myTodos[i].title}`)
                 project.myTodos.splice(i,1);
-
             }
 
         }
@@ -45,3 +42,18 @@ export function deleteTodoArray(givenId){
     }
 }
 
+
+export function changeTaskState(givenId){
+    console.log(`sentid ${givenId}`)
+    for(let project of myProjects){
+        for(let i = 0 ; i < project.myTodos.length; i++){
+            if(project.myTodos[i].id === givenId){
+                project.myTodos[i].taskState = !project.myTodos[i].taskState;
+                console.log(`taskState changed to ${project.myTodos[i].taskState}`)
+                
+
+            }
+        }
+
+    }
+}

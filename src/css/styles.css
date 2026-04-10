@@ -356,3 +356,17 @@ ul{
 }
 .aeu-signature { font-family: "Quicksand"; }
 .aeu-signature > img { height: 30px; }
+
+
+
+.strike{
+    text-decoration: line-through;
+    position: relative;
+    color: #6d28d9;
+    opacity: 0.4;
+}
+
+
+.checkSvg{
+ 
+filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(352deg) brightness(105%) contrast(102%);}

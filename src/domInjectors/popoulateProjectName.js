@@ -1,15 +1,19 @@
-
+import allIcon from "../icons/all.svg"
+import leisureIcon from "../icons/beach.svg"
+import workIcon from "../icons/briefcase.svg"
+import funIcon from "../icons/fun.svg"
+import schooIcon from "../icons/school.svg"
 
 const asideBottomNav = document.querySelector(".asideBottomNav")
 
 export function popoulateBottomAside(){
     let ul = document.createElement("ul");
     ul.classList.add("navWrapper")
-    ul.append(createNavButton("", "Inbox"))
-    ul.append(createNavButton("", "School"))
-    ul.append(createNavButton("", "Work"))
-    ul.append(createNavButton("", "Fun"))
-    ul.append(createNavButton("", "Leisure"))
+    ul.append(createNavButton(allIcon, "Inbox"))
+    ul.append(createNavButton(schooIcon, "School"))
+    ul.append(createNavButton(workIcon, "Work"))
+    ul.append(createNavButton(funIcon, "Fun"))
+    ul.append(createNavButton(leisureIcon, "Leisure"))
     asideBottomNav.append(ul)
 }
 
@@ -30,7 +34,6 @@ function createNavButton(givenIcon, labelText, givenClassName) {
 
 
 
-// need another function to pupulate the innherhtml too if you decide to let user add more projects
 
 
 

@@ -1,6 +1,7 @@
 
 import { addTodoArray } from "../toDoDatabase.js";
 import { domInjectsArray } from "./populatemain.js";
+import { changeHeaderLabel } from "./changeLabel.js";
 
 export function addTaskClickHandler(){
     const addTaskLi = document.querySelector(".addTask")
@@ -25,9 +26,8 @@ export function addTaskClickHandler(){
             let priority = document.getElementById("priorityType")
             addTodoArray(givenTask.value,taskDue.value,priority.value,projectType.value)
             modal.close()
-            chnageDomProjectLabel(projectType.value)
             domInjectsArray(projectType.value)
-        
+            changeHeaderLabel(projectType.value);
     } )
 
     
@@ -37,13 +37,10 @@ export function addTaskClickHandler(){
 
 
 
-const domProjectLabel = document.querySelector(".projectHeader")
-
 const bottomNav = document.querySelector(".asideBottomNav");
 bottomNav.addEventListener('click', function(e){
     if(e.target.closest('p').textContent !=null ){
-       chnageDomProjectLabel( e.target.closest('p').textContent);
-
+       changeHeaderLabel( e.target.closest('p').textContent);
         console.log(`clicked on ${e.target.closest('p').textContent}`)
         domInjectsArray(e.target.closest('p').textContent)
         
@@ -54,7 +51,8 @@ bottomNav.addEventListener('click', function(e){
 })
 
 
-export function chnageDomProjectLabel(givenLabel){
-    domProjectLabel.textContent = givenLabel
-}
+
+//add project button
+
+
 

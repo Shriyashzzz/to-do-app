@@ -6,8 +6,8 @@ export function createTodoObject(title, duedate, priority){
         title, 
         duedate, 
         priority,
+        taskState: false,
     }
-    
 }
 
 function showError(errorMessage){
@@ -19,6 +19,9 @@ function showError(errorMessage){
 export function createProject(projectName){
     return{
         projectName,
-        myTodos: [],
+        myTodos: [],    
     }
 }
+
+
+//one more property to see if the todo is finished or not
