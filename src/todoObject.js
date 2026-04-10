@@ -1,9 +1,9 @@
 
 
-export function createTodoObject(title, description, duedate, priority){
+export function createTodoObject(title, description, duedate, priority, project){
 
     if (!new.target) {
-        showError("Called without new ");
+        showError("Called without new");
     }
     else{
         return{
@@ -11,7 +11,8 @@ export function createTodoObject(title, description, duedate, priority){
             title, 
             description, 
             duedate, 
-            priority
+            priority,
+            project,
         }
     }
 }

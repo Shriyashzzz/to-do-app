@@ -1,10 +1,10 @@
 import { deleteTodoArray } from "./toDoDatabase.js";
-let main = document.querySelector(".main") //main right side wrapper
 let todoListWrapper = document.querySelector(".todoListWrapper") // wrapper for all todo to items
 
 //deals with each card ui look
 export function makeTodoCard(todoItem){
     //making containers //elements
+
     let todoCard = document.createElement("div")
     let itemHead = document.createElement("p");
     let deleteButton = document.createElement("button");
