@@ -9,29 +9,52 @@
 </head>
 <body>
     <header class = "header">
-      
-
+      <div class="container">
+        <div class="header-bar">
+            
+            <h1 class="logo">Todo-List</h1>
+            <ul class="slider-menu">
+                <li>Home</li>
+                <li>About</li>
+                <li>Services</li>
+            </ul>
+        </div>
+    </div>
     </header >
     <main class = "main">
         <aside class = "aside">
-            <nav class ="asideNav">
+            <nav class ="asideNav asideTopNav">
             </nav>
-            <nav>
+            <nav class ="asideNav asideBottomNav" >
                 Your projects
             </nav>
         </aside>
         <div class ="todoListWrapper">
-            <p class = "todoHeader">Inbox</p>
+            <p class = "projectHeader">Inbox</p>
+            <div class = "todoCardContainer">
+
+            </div>
 
         </div>
         <dialog id="addTaskModal">
             <form id="taskForm">
-                    <label for="userTask">Task:</label>
-                    <input type="text" id="userTask" placeholder="What needs doing?">
-                    <label for="taskDescription">Description:</label>
-                    <textarea type = "text" name="taskDescription" id="taskDescription" placeholder="Something more about the task?"></textarea>
-                    <label for="start-date">Due Date:</label>
-                    <input type="date" id="start-date" name="due-date">
+                    <label for="userTask">Task📝</label>
+                    <input type="text" id="userTask" placeholder="What needs doing?" required>
+                    <label for="projectType">Project🤔</label>
+                    <select name="projectType" id="projectType">
+                        <option value="General">General</option>
+                        <option value="School">School</option>
+                        <option value="Work">Work</option>
+                        <option value="Leisure">Leisure</option>
+                        <option value="Fun">Fun</option>
+                    </select>
+                   <label for="priorityType">Priority🚨</label>
+                    <select name="Priority" id="priorityType">
+                        <option value="High">High</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <label for="start-date">Due Date 📅</label>
+                    <input type="date" id="dueDate" name="due-date">
                 <div>
                      <button type="submit" class = "submitTaskFromBtn">Add Task</button>
                     <button type="button" id="closeModal">Cancel</button>
@@ -44,7 +67,7 @@
 
 
     </main>
-
+    <footer class ="footer"><a class= "footer-link" href=""><img src= "./icons/github.svg" alt="github icon" class = "icons github"><p>Shriyashzzz</p></a></footer>
 
 </body>
 </html>

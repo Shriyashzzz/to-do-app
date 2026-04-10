@@ -1,13 +1,13 @@
 
 import addIcon from '../icons/plus-circle.svg'
 
-const asideNav = document.querySelector(".asideNav")
+const asideTopNav = document.querySelector(".asideNav")
 
 export function popoulateAside(){
     let ul = document.createElement("ul");
     ul.append(createNavButton(addIcon,"Add Task", "addTask"));
-
-    asideNav.append(ul);
+    ul.append()
+    asideTopNav.append(ul);
 }
 
 function createNavButton(givenIcon, labelText, givenClassName) {
@@ -21,6 +21,8 @@ function createNavButton(givenIcon, labelText, givenClassName) {
     navItemLi.append(svgIcon, label);
     return navItemLi;
 }
+
+
 
 
 

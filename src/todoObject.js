@@ -1,20 +1,13 @@
 
 
-export function createTodoObject(title, description, duedate, priority, project){
-
-    if (!new.target) {
-        showError("Called without new");
+export function createTodoObject(title, duedate, priority){
+    return{
+        id : crypto.randomUUID(), 
+        title, 
+        duedate, 
+        priority,
     }
-    else{
-        return{
-            id : crypto.randomUUID(), 
-            title, 
-            description, 
-            duedate, 
-            priority,
-            project,
-        }
-    }
+    
 }
 
 function showError(errorMessage){
@@ -23,4 +16,9 @@ function showError(errorMessage){
 
 
 
-
+export function createProject(projectName){
+    return{
+        projectName,
+        myTodos: [],
+    }
+}

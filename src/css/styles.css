@@ -1,8 +1,14 @@
+@import url('https://fonts.googleapis.com/css?family=Parisienne|Quicksand&display=swap');
+
+
+:root{
+    --bordercolor : #909dc0;
+}
 body{
     margin:0px;
     padding:0px;
     height: 100dvh;
-    background-color:#d0f4de ;
+    background-color:#a9def9 ;
     font-family: monospace, sans-serif;
 }
 
@@ -16,6 +22,12 @@ body{
 .icons{
     height: 20px;
     width : 20px;
+    transition: 0.2s all;
+
+}
+
+.icons:hover{
+        transform: scale(1.8);
 }
 
 ul{
@@ -31,8 +43,9 @@ ul{
 
 .main{
     display: grid;
-    height: 100%;
+    width: 100%;
     grid-template-columns: 1fr 4fr;
+    height: 100dvh;
 }
 
 .todoCard{
@@ -47,8 +60,8 @@ ul{
     padding-left: 0.5rem;
     background-color: #d0f4de57;
     font-family: fantasy;
-    border-radius: 0.8rem;
-    
+    border-radius: 0.3rem;
+     border-right: 0.1rem solid grey;
     nav{
         margin-top:1rem;
     }
@@ -58,14 +71,15 @@ ul{
 .todoListWrapper{
     font-size: 1.2rem;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    border-left: 0.1rem solid grey;
-    border-radius: 0.8rem;
+   
+    
     background-color: #a9def9;
-    width:100%;
+    min-width: 0;
+    grid-column: 2 / -1;
     position: relative;
-    overflow-x:hidden;
 
-    .todoHeader{
+
+    .projectHeader{
         margin-bottom:2rem;
         font-weight:600;
         font-family:'Times New Roman', Times, serif;
@@ -73,8 +87,7 @@ ul{
         margin-top:1rem;
         
     }
-    grid-column: 2;
-    justify-self: flex-start;
+    justify-self: streach;
     padding-left: 2rem;
   
     
@@ -87,7 +100,7 @@ ul{
     
 }
 
-.navItem.addTask{
+.navItem.navItem{
     text-shadow: 4px 2px 4px rgba(0, 0, 0, 0.3);
     transition: 0.1s all ;
     cursor: default;  
@@ -113,8 +126,9 @@ ul{
 
 #addTaskModal{
     position:fixed;
-    top: 20%;
-    left: 40%;
+    top: 30%;
+    left: 60%;
+    transform: translateX(-50%);
     height: 22rem;
     width: 18rem;
     font-size: 1.5rem;;
@@ -127,10 +141,8 @@ ul{
     #taskForm{
         color:#8e0b9c;
         display:flex;
-       
         flex-direction: column;
-        min-height: (20rem, 22rem);
-        display: flex;        
+        min-height: clamp(20rem, 50vh, 22rem);       
         justify-content: center;
         align-items: center;
         padding:1rem;
@@ -158,12 +170,11 @@ ul{
             
         }
 
-        input, textarea{
+        input, #projectType, #priorityType{
             border-radius: 0.8rem;
             border: none;
             width: 100%;
             text-indent: 0.5rem;
-            text-justify: kashida;
         
         }
 
@@ -215,3 +226,133 @@ ul{
     cursor: pointer;
     padding: 0;
 }
+
+
+
+.navWrapper{
+    display: flex;
+    flex-direction: column;
+    gap:1rem;
+    margin-top:1rem;
+
+}
+
+
+.asideNav{
+    padding-left:1rem;
+}
+
+
+.footer{
+    padding: 0.3rem;
+    background-color:#1b998a41 ;
+    font-family: monospace;
+    transition: 0.6s all ease-in-out;
+    display:flex;
+    justify-content: center;
+    .footer-link{
+        text-decoration: none;
+        color: black;
+        text-shadow:  1px 1px rgba(0, 0, 0, 0.5);
+        display:flex;
+        transition: 0.2s all ease-in-out;
+        gap:0.3rem;
+
+        .icons.github {
+            transition: 0.2s all ease-out;
+        }
+
+        .icons.github:hover{
+            transform: rotate(360deg);
+        }
+    }
+
+    .footer-link:hover{
+        transform: scale(1.3);
+        
+    }
+}
+
+.header{
+    background-color: #4179a3;
+}
+
+.container {
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	color: #fff;
+}
+.lead { font-family: 'Quicksand'; }
+.header-bar {
+	position: relative;
+	width: 99%;
+	min-width: 300px;
+	height: 50px;
+	border: 10px solid transparent;
+	border-top: 10px solid var(--bordercolor);
+	border-left: 10px solid var(--bordercolor);
+	box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.25) inset;
+}
+.header-bar::after {
+	content: '';
+	position: absolute;
+	top: -10px;
+	right: -10px;
+	width: 80%;
+	height: 49px;
+	border: 10px solid transparent;
+	border-bottom: 10px solid var(--bordercolor);
+	border-right: 10px solid var(--bordercolor);
+	transition: 0.3s linear all;
+}
+.header-bar > .logo {
+	position: absolute;
+	top: calc(50% - 20px);
+	left: 1.5rem;
+	
+	color: rgb(255, 255, 255);
+	font-family:fantasy;
+	cursor: default;
+	user-select: none;
+}
+.slider-menu {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: flex;
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+	z-index: 1;
+}
+.slider-menu > li {
+	display: inline-flex;
+	padding: 14px;
+	margin-left: 2px;
+	font-family: 'Quicksand', sans-serif;
+	color: #fff;
+	cursor: pointer;
+	transition: 0.3s linear all;
+	user-select: none;
+}
+.slider-menu > li:hover {
+	color: #faa;
+	box-shadow: 0 50px 5px rgba(0, 0, 0, 0.15) inset;
+}
+.aeu-signature {
+	position: fixed;
+	top: 5px;
+	left: 50%;
+	transform: translate(-50%);
+	font-size: 15px;
+	line-height: 30px;
+	background-color: #fff;
+	padding: 5px 10px;
+	border-radius: 25px;
+	box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+.aeu-signature { font-family: "Quicksand"; }
+.aeu-signature > img { height: 30px; }
