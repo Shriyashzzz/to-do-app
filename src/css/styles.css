@@ -347,7 +347,7 @@ ul{
 }
 .header-bar > .logo {
 	position: absolute;
-	top: calc(40% - 0.5rem);
+	top: calc(30% - 0.5rem);
 	left: 1.5rem;
 	
 	color: rgb(255, 255, 255);
@@ -512,9 +512,9 @@ ul{
     }
 
     .logo{
-        font-family:fantasy;
-        font-size: 0.8rem;
-        
+        font-size: 1rem;
+        top: calc(30% - 0.5rem);
+
     }
 
     .icons:hover{
