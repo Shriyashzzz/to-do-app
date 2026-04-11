@@ -52,6 +52,7 @@ ul{
     display:flex;
     gap:0.2rem;
     margin-bottom: 0.5rem;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 
 
@@ -138,7 +139,7 @@ ul{
     border-radius: 1rem;;
 
 
-    #taskForm, #projectForm{
+    #taskForm, #projectForm, #showtaskForm{
         color:#8e0b9c;
         display:flex;
         flex-direction: column;
@@ -367,10 +368,13 @@ ul{
 }
 
 
-.checkSvg{
+.todokSvg{
  
-filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(352deg) brightness(105%) contrast(102%);
+    filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(352deg) brightness(105%) contrast(102%);
+
 }
+
+
 
 
 
@@ -381,4 +385,30 @@ filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(352deg) brightness(105%
 
 .infoIcon{
     padding-left:1rem;
+}
+
+#showtaskForm{
+    gap:0.6rem;
+}
+
+
+  
+.highPrioirtyTask{
+    font-size: 1.4rem;
+    color: rgb(108, 88, 222);
+    text-shadow: 5px 5px 0 #ff005e, 2px 2px 0 #00d4ff;
+    animation: highPrioirtyTask 4s infinite;
+}
+
+@keyframes highPrioirtyTask {
+    0%, 100% {
+        text-shadow: 0px 0px 0 #ff005e, 10px 10px 0 #59ddf7;
+    }
+    50% {
+        text-shadow: -2px -2px 0 #00d4ff, -4px -4px 0 #fffb00;
+    }
+}
+
+.strike.highPrioirtyTask {
+    animation: none; 
 }

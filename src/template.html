@@ -53,7 +53,7 @@
                         <option value="High">High</option>
                         <option value="Low">Low</option>
                     </select>
-                    <label for="start-date">Due Date 📅</label>
+                    <label for="dueDate">Due Date 📅</label>
                     <input type="date" id="dueDate" name="due-date">
                 <div>
                      <button type="submit" class = "submitTaskFromBtn">Add Task</button>
@@ -65,7 +65,7 @@
         </dialog>
         <dialog id="addProjectModal" >
             <form id="projectForm">
-                <label for="project Name"> Project Name:</label>
+                <label for="projectName"> Project Name:</label>
                 <input type="text" name="projectName" id="projectName" required>
                 <div>
                     <button type="button" class = "submitProjectBtn">Add Project</button>
@@ -75,11 +75,11 @@
             </form>
         </dialog>
         <dialog id="showTask">
-            <form id="taskForm">
+            <form id="showtaskForm">
                 <label for="taskTitle">Task📝</label>
                 <input type="text" name="projectName" id="taskTitle" readonly>
-                <label for="due-date">Due Date 📅</label>
-                <input type="text" id="dueDate" name="due-date" readonly>
+                <label for="duedate_read">Due Date 📅</label>
+                <input type="text" id="duedate_read" name="due-date" readonly>
                 <label for="taskPrioirty">Priority🚨</label>
                 <input type="text" id = "taskPrioirty", readonly >
                 <div>

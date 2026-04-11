@@ -1,3 +1,4 @@
+import { formatDate } from "../date.js";
 
 
 
@@ -30,7 +31,8 @@ function popoulatePrioirtyBox(givenPrioirty){
     priorityBox.value = givenPrioirty
 }
 
-function popoulateDatebox(giveRawDate){
-
-
+function popoulateDatebox(givenRawDate){
+    const datebox = document.getElementById("duedate_read");
+    datebox.value = formatDate(givenRawDate);
+    
 }

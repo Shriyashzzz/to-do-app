@@ -5,7 +5,15 @@ import { popoulateAside } from "./dom/populateAsideTop.js";
 import { addTaskClickHandler } from "./dom/navButton.js";
 import { popoulateBottomAside } from "./dom/popoulateProjectName.js";
 
+
+
+
 domInjectsArray();
 popoulateAside();
 addTaskClickHandler();
 popoulateBottomAside();
+
+
+
+
+

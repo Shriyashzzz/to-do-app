@@ -16,10 +16,10 @@ function showError(errorMessage){
 
 
 
-export function createProject(projectName){
+export function createProject(projectName, givenTodo=[]){
     return{
         projectName,
-        myTodos: [],    
+        myTodos: givenTodo,    
     }
 }
 

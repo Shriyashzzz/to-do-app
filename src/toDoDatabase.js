@@ -1,6 +1,6 @@
 import { createTodoObject ,createProject } from "./todoObject.js";
 import { myProjects } from "./defaultdata.js";
-
+import { animateFinishedTask } from "./dom/todoCard.js";
 
 
 export function addTodoArray(giventitle, givenduedate, givenpriority, givenProject ){
@@ -50,7 +50,7 @@ export function changeTaskState(givenId){
             if(project.myTodos[i].id === givenId){
                 project.myTodos[i].taskState = !project.myTodos[i].taskState;
                 console.log(`taskState changed to ${project.myTodos[i].taskState}`)
-                
+                animateFinishedTask(givenId)
 
             }
         }
@@ -62,7 +62,6 @@ export function getTaskInfo(givenId){
     for(let project of myProjects){
         for(let i = 0 ; i < project.myTodos.length; i++){
             if(project.myTodos[i].id === givenId){
-                console.log(`sending ${project.myTodos[i].title}`)
                 return project.myTodos[i];
             }
 
@@ -72,3 +71,19 @@ export function getTaskInfo(givenId){
 
 }
 
+export function getAllTodos(){
+    let allTodosArray = []
+    for(let project of myProjects){
+        for(let eachTodoArray of project.myTodos){
+            allTodosArray.push(eachTodoArray);
+        }
+        
+    }
+    return allTodosArray;
+}
+
+
+
+export function checkItemFinishState(id){
+    return getTaskInfo(id).taskState
+}

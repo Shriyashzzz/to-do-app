@@ -1,6 +1,9 @@
 // webpack.config.js
 import path from "node:path";
 import HtmlWebpackPlugin from "html-webpack-plugin";
+import webpack from "webpack";
+
+
 
 export default {
   mode: "development",

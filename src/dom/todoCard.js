@@ -1,4 +1,4 @@
-import { deleteTodoArray, changeTaskState, getTaskInfo } from "../toDoDatabase.js";
+import { deleteTodoArray, changeTaskState, getTaskInfo,checkItemFinishState } from "../toDoDatabase.js";
 import checkSvg from "../icons/check.svg"
 import deletesvg from '../icons/delete-circle.svg'
 import infoIcon from "../icons/infoicon.svg"
@@ -12,7 +12,7 @@ export function makeTodoCard(todoItem){
     //making containers //elements
 
     let todoCard = document.createElement("div")
-    let itemHead = document.createElement("p");
+    let itemP = document.createElement("p");
     let deleteButton = document.createElement("button");
     
     deleteClicked(deleteButton) // deals with the logic of delete button
@@ -35,16 +35,28 @@ export function makeTodoCard(todoItem){
     checkIcon.classList.add("icons", "imgsvg", "changeTaskState")
     infoBtn.classList.add("icons", "imgsvg", "infoIcon")
     todoCard.classList.add("todoCard")
-    itemHead.classList.add("itemHead")
+    itemP.classList.add("itemP")
 
     todoCard.dataset.id = todoItem.id;
     //apending
     
-    itemHead.textContent = todoItem.title;
-    todoCard.append(infoBtn,itemHead,deleteButton,checkIcon)
+    itemP.textContent = todoItem.title;
+    if(getTodoPriorityClass(todoItem) == "highPrioirtyTask"){
+        itemP.classList.add("highPrioirtyTask")
+    }
+    
+    todoCard.append(infoBtn,itemP,deleteButton,checkIcon)
+    if(checkItemFinishState(todoItem.id)){
+        todoCard.classList.add("strike")
+
+    }else{
+        todoCard.classList.remove("strike")
+    }
     finishTaskLogic(checkIcon);
     infoButtonCLicked(infoBtn);
     populateCardMain(todoCard);
+   
+ 
 }
 
 
@@ -73,19 +85,23 @@ function deleteClicked(deleteButton){
 
 
 
-function finishTaskLogic(finsihTaskButton){
-  
-    finsihTaskButton.addEventListener('click', function(e) {
-        const cardId = e.target.parentElement.dataset.id
-        // e.target.parentElement.parentElement.remove()
+function finishTaskLogic(finishTaskButton) {
+    finishTaskButton.addEventListener('click', function(e) {
+        const cardId = e.target.parentElement.dataset.id;
         changeTaskState(cardId);
-        console.log(myProjects[0].myTodos)
-        let taskTitle = e.target.parentElement;
-        taskTitle.classList.toggle("strike")
-        e.target.classList.toggle("checkSvg")
-
     });
 }
+
+export function animateFinishedTask(cardId) {
+    
+    let buttonEl = document.querySelector(`[data-id="${cardId}"]`);
+
+    console.log(buttonEl);
+    let todoHead = buttonEl;
+    todoHead.classList.toggle("strike");
+    buttonEl.classList.toggle("checkSvg");
+}
+
 
 
 function infoButtonCLicked(infoBtn){
@@ -98,4 +114,10 @@ function infoButtonCLicked(infoBtn){
 }
 
 
+function getTodoPriorityClass(todoItem){
+    
+    if(todoItem.priority === "High"){
+        return "highPrioirtyTask"
+    }
+}
 
