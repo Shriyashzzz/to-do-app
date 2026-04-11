@@ -3,14 +3,17 @@ import userProjectIcon from "../icons/userproject.svg"
 import { populatePorjectName } from "./popoulateProjectName.js";
 import { myProjects } from "../defaultdata.js";
 import { createProject } from "../todoObject.js";
+const todoListWrapper = document.querySelector(".todoListWrapper");
 const modal = document.getElementById("addProjectModal");
 const closeModal = document.getElementById("closeprojectModal");
 const submitBtn = document.querySelector(".submitProjectBtn")
 export function initiateAddProjectLogic(){
+
     const addProjectBtn = document.querySelector(".projectAdd");
  
     addProjectBtn.addEventListener('click',()=>{
         closeAddTaskDialog()
+        todoListWrapper.style.opacity = "0.1"
         modal.show()
 
     })
@@ -24,7 +27,9 @@ export function initiateAddProjectLogic(){
 
 
 export function closeAddProjectDialog(){
+    todoListWrapper.style.opacity = "1"
     modal.close()
+    
 }
 
 function getProjectName(){
