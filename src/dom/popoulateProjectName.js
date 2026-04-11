@@ -11,33 +11,34 @@ export function popoulateBottomAside(){
     populatePorjectName(allIcon, "Inbox")
     populatePorjectName(schooIcon, "School")
     populatePorjectName(workIcon, "Work")
-    populatePorjectName(funIcon, "Fun")
+    populatePorjectName(funIcon, "Work")
     populatePorjectName(leisureIcon, "Leisure")
    
 }
 
-function createNavButton(givenIcon, labelText, givenClassName) {
+function createNavButton(givenIcon, labelText ) {
     const navItemLi = document.createElement("li");
-    if(givenClassName){
-        navItemLi.classList.add(givenClassName);
-    }
+    navItemLi.dataset.id = getUniqueId();
     navItemLi.classList.add("navItem");
     const svgIcon = document.createElement("img");
     svgIcon.src = givenIcon;
     svgIcon.classList.add("icons");
     const label = document.createElement("p");
     label.textContent = labelText;
+    label.classList.add("projectName")
     navItemLi.append(svgIcon, label);
     return navItemLi;
 }
 
 
+function getUniqueId(){
+    return crypto.randomUUID();
+}
 
-
-export function populatePorjectName(icon, projectName, givenul=ul){
+export function populatePorjectName(icon, projectName ){
    
     ul.classList.add("navWrapper")
-    ul.append(createNavButton(icon, projectName))
+    ul.append(createNavButton(icon, projectName ))
     asideBottomNav.append(ul)
 }
 

@@ -7,7 +7,7 @@
 body{
     margin:0px;
     padding:0px;
-    height: 100dvh;
+    height: 100vh;
     background-color:#a9def9 ;
     font-family: monospace, sans-serif;
 }
@@ -37,6 +37,7 @@ ul{
 .navItem{
     width: fit-content;
     display:flex;
+   
     gap:0.2rem;
     align-items: center;
 }
@@ -44,8 +45,9 @@ ul{
 .main{
     display: grid;
     width: 100%;
-    grid-template-columns: 1fr 4fr;
+    grid-template-columns: 1.3fr 9fr;
     height: 100dvh;
+    gap:1rem;
 }
 
 .todoCard{
@@ -58,13 +60,42 @@ ul{
 
 .aside{
     grid-column: 1;
-    padding-left: 0.5rem;
+    padding-right:1rem;
     background-color: #d0f4de57;
     font-family: fantasy;
-    border-radius: 0.3rem;
-     border-right: 0.1rem solid grey;
+    display: flex;
+    flex-direction: column;
+    width:100%;
+    align-items: center;
+    gap:2rem;
+
+
     nav{
         margin-top:1rem;
+    }
+    .navItem{
+    width: fit-content;
+    display:flex;
+   
+    align-items: center;
+    }
+
+    .asideTopNav{
+        ul>li{
+            padding-top:1rem;
+        }
+    }
+    .asideNav{
+        
+        p{
+            font-size: larger;
+        }
+
+    }
+    .asideBottomNav{
+        ul>li{
+            padding-top:0.8rem;
+        }
     }
     
 }
@@ -82,6 +113,8 @@ ul{
 
     .projectHeader{
         margin-bottom:2rem;
+        padding-top:1rem;
+        padding-left:0.5rem;
         font-weight:600;
         font-family:'Times New Roman', Times, serif;
         font-size: 2rem;;
@@ -245,12 +278,14 @@ ul{
 
 
 .footer{
+    margin-top: auto;
     padding: 0.3rem;
     background-color:#1b998a41 ;
     font-family: monospace;
     transition: 0.6s all ease-in-out;
     display:flex;
     justify-content: center;
+  
     .footer-link{
         text-decoration: none;
         color: black;
@@ -411,4 +446,62 @@ ul{
 
 .strike.highPrioirtyTask {
     animation: none; 
+}
+
+
+@media (max-width: 600px) {
+
+    .main{
+       gap:1rem;
+
+    }
+  .todoListWrapper{
+    justify-items: stretch;
+    margin:0px;
+    padding:0px;
+    font-size: 1rem;
+    
+  }
+  .highPrioirtyTask{
+    font-size: 1rem;
+  
+  }
+  .aside{
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    padding-right:1rem;
+    gap:2rem;
+    p{
+        display: none;
+    }
+    li{
+        padding-bottom:1rem;
+    }
+
+    .icons{
+        height: 2rem;
+        width: 2rem;
+        margin-left:0.8rem;
+    }
+
+  }
+
+  .navItem{
+    width: fit-content;
+    display:flex;
+   
+    align-items: center;
+    }
+    .asideNav{
+        padding-left: 0px;
+        font-size:0.8rem;
+
+    }
+
+    .slider-menu{
+        display: none;
+    }
+
+
 }

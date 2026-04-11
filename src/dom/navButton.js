@@ -56,14 +56,16 @@ export function closeAddTaskDialog(){
 
 const bottomNav = document.querySelector(".asideBottomNav");
 bottomNav.addEventListener('click', function(e){
-    if(e.target.closest('p').textContent !=null ){
-       changeHeaderLabel( e.target.closest('p').textContent);
-        console.log(`clicked on ${e.target.closest('p').textContent}`)
-        domInjectsArray(e.target.closest('p').textContent)
+    let projectName = document.querySelector(`[data-id="${(e.target.parentElement.dataset.id)}"]`).querySelector('.projectName').textContent;
+    if(projectName !=null ){
+       changeHeaderLabel( projectName);
+        console.log(`clicked on ${projectName}`)
+        domInjectsArray(projectName)
         
     }else{
         return
     }
+
     
 })
 
