@@ -503,5 +503,12 @@ ul{
         display: none;
     }
 
+    #addTaskModal, #addProjectModal, #showTask{
+        position:fixed;
+        top: 25%;
+        left: 55%;
+        transform: translateX(-50%);
+    }
+
 
 }
