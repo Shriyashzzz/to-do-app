@@ -11,7 +11,7 @@ export function popoulateBottomAside(){
     populatePorjectName(allIcon, "Inbox")
     populatePorjectName(schooIcon, "School")
     populatePorjectName(workIcon, "Work")
-    populatePorjectName(funIcon, "Work")
+    populatePorjectName(funIcon, "Fun")
     populatePorjectName(leisureIcon, "Leisure")
    
 }
