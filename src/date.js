@@ -1,4 +1,4 @@
-import { format, compareAsc } from "date-fns";
+import { format } from "date-fns";
 
 
 export function formatDate(givenDate){
@@ -6,7 +6,7 @@ export function formatDate(givenDate){
     let splitDate = format(new Date(givenDate),'d-MMMM-E-yyyy').split("-");
 
     let __daysuffix = nthNumber(splitDate[0])
-    splitDate[0]+=__daysuffix
+    splitDate[0]+= "'"+__daysuffix
     let concatDate = splitDate.join(" ")
     return concatDate;
 
