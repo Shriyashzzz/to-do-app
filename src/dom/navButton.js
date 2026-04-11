@@ -28,6 +28,8 @@ export function addTaskClickHandler(){
 
 let submitBtn = document.querySelector(".submitTaskFromBtn")
 submitBtn.addEventListener('click', (e) =>{ 
+        todoListWrapper.style.opacity = "1"
+
         e.preventDefault();
         let givenTask = document.getElementById("userTask");
         let projectType = document.getElementById("projectType");
