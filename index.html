@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-App</title>
+
+   <link rel="stylesheet" href="197e3a8b2464ece05a60.css">
+<script defer src="main.js"></script></head>
+<body>
+    <header class = "header">
+      <div class="container">
+        <div class="header-bar">
+            
+            <h1 class="logo">Todo-List</h1>
+            <ul class="slider-menu">
+                <li>Home</li>
+                <li>About</li>
+                <li>Services</li>
+            </ul>
+        </div>
+    </div>
+    </header >
+    <main class = "main">
+        <aside class = "aside">
+            <nav class ="asideNav asideTopNav">
+            </nav>
+            <nav class ="asideNav asideBottomNav" >
+                <p>Your projects</p>
+            </nav>
+        </aside>
+        <div class ="todoListWrapper">
+            <p class = "projectHeader">Inbox</p>
+            <div class = "todoCardContainer">
+
+            </div>
+
+        </div>
+        <dialog id="addTaskModal">
+            <form id="taskForm">
+                    <label for="userTask">Task📝</label>
+                    <input type="text" id="userTask" placeholder="What needs doing?" required>
+                    <label for="projectType">Project🤔</label>
+                    <select name="projectType" id="projectType">
+                        <option value="General">General</option>
+                        <option value="School">School</option>
+                        <option value="Work">Work</option>
+                        <option value="Leisure">Leisure</option>
+                        <option value="Fun">Fun</option>
+                    </select>
+                   <label for="priorityType">Priority🚨</label>
+                    <select name="Priority" id="priorityType">
+                        <option value="High">High</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <label for="dueDate">Due Date 📅</label>
+                    <input type="date" id="dueDate" name="due-date">
+                <div>
+                     <button type="submit" class = "submitTaskFromBtn">Add Task</button>
+                    <button type="button" id="closeModal">Cancel</button>
+
+                </div>
+               
+            </form>
+        </dialog>
+        <dialog id="addProjectModal" >
+            <form id="projectForm">
+                <label for="projectName"> Project Name:</label>
+                <input type="text" name="projectName" id="projectName" required>
+                <div>
+                    <button type="button" class = "submitProjectBtn">Add Project</button>
+                    <button type="button" id="closeprojectModal">Cancel</button>
+                </div>
+               
+            </form>
+        </dialog>
+        <dialog id="showTask">
+            <form id="showtaskForm">
+                <label for="taskTitle">Task📝</label>
+                <input type="text" name="projectName" id="taskTitle" readonly>
+                <label for="duedate_read">Due Date 📅</label>
+                <input type="text" id="duedate_read" name="due-date" readonly>
+                <label for="taskPrioirty">Priority🚨</label>
+                <input type="text" id = "taskPrioirty", readonly >
+                <div>
+                    <button type="button" id="closetaskModal">Close</button>
+                </div>
+               
+            </form>
+        </dialog>
+
+
+
+    </main>
+    <footer class ="footer"><a class= "footer-link" href=""><img src= "550985caaa8859d4b95f.svg" alt="github icon" class = "icons github"><p>Shriyashzzz</p></a></footer>
+
+</body>
+</html>
